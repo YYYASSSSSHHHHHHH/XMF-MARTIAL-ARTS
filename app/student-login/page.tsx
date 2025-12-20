@@ -1,19 +1,18 @@
 "use client"
 
+import type React from "react"
+
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { useRouter } from 'next/navigation'
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { useRouter } from "next/navigation"
 import { useState } from "react"
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap, AlertCircle } from "lucide-react"
+import Link from "next/link"
+import Image from "next/image"
+import { motion } from "framer-motion"
 
 export default function StudentLoginPage() {
   const [email, setEmail] = useState("")
@@ -43,68 +42,103 @@ export default function StudentLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen w-full items-center justify-center p-6 bg-gradient-to-br from-red-900 via-black to-gray-900">
-      <div className="w-full max-w-md">
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col items-center gap-2 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-red-600">
-              <GraduationCap className="h-8 w-8 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-white">XMF Student Portal</h1>
-            <p className="text-gray-300">Access your martial arts dashboard</p>
+    <div className="flex min-h-screen">
+      <div className="hidden md:flex md:w-1/2 bg-black flex-col items-center justify-center p-8">
+        <motion.div
+          initial={{ scale: 0.5, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="relative w-32 h-32 mb-6"
+        >
+          <Image src="/images/xmf-logo-black-bg.jpeg" alt="XMF Logo" fill className="object-contain rounded-full" />
+        </motion.div>
+        <motion.div
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="text-center"
+        >
+          <h1 className="text-3xl font-bold text-white mb-2">XMF-EXTREME</h1>
+          <p className="text-red-600 text-xl mb-4">MARTIAL ARTS & FITNESS</p>
+          <div className="flex items-center justify-center gap-2 text-gray-400">
+            <GraduationCap className="h-5 w-5" />
+            <p className="text-sm">Student Portal</p>
           </div>
-          
-          <Card className="border-red-900/20 bg-black/40 backdrop-blur">
-            <CardHeader>
-              <CardTitle className="text-2xl text-white">Student Login</CardTitle>
-              <CardDescription className="text-gray-400">
-                Enter your registered email and password
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleLogin}>
-                <div className="flex flex-col gap-6">
-                  <div className="grid gap-2">
-                    <Label htmlFor="email" className="text-white">Email</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="student@example.com"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="bg-white/10 border-red-900/30 text-white placeholder:text-gray-500"
-                    />
-                  </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="password" className="text-white">Password</Label>
-                    <Input
-                      id="password"
-                      type="password"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      className="bg-white/10 border-red-900/30 text-white"
-                    />
-                    <p className="text-xs text-gray-400">Default password: 123456</p>
-                  </div>
-                  {error && (
-                    <div className="rounded-lg bg-red-500/10 border border-red-500/20 p-3">
-                      <p className="text-sm text-red-400">{error}</p>
-                    </div>
-                  )}
-                  <Button 
-                    type="submit" 
-                    className="w-full bg-red-600 hover:bg-red-700" 
-                    disabled={isLoading}
-                  >
-                    {isLoading ? "Signing in..." : "Sign In"}
-                  </Button>
-                </div>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
+        </motion.div>
+      </div>
+
+      <div className="w-full md:w-1/2 flex items-center justify-center p-8 bg-gray-50">
+        <motion.div
+          initial={{ x: 50, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ duration: 0.5 }}
+          className="w-full max-w-md"
+        >
+          <div className="flex justify-between items-center mb-8">
+            <div>
+              <h2 className="text-3xl font-bold">Student Login</h2>
+              <p className="text-gray-600 mt-2">Access your training dashboard</p>
+            </div>
+            <Link href="/" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+              Back to Home
+            </Link>
+          </div>
+
+          {error && (
+            <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
+              <Alert variant="destructive" className="mb-6">
+                <AlertCircle className="h-4 w-4" />
+                <AlertDescription>{error}</AlertDescription>
+              </Alert>
+            </motion.div>
+          )}
+
+          <form onSubmit={handleLogin} className="space-y-6">
+            <div className="space-y-2">
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                placeholder="student@example.com"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full p-3 border rounded-md transition-all focus:ring-2 focus:ring-red-500"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="password">Password</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder="Enter your password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full p-3 border rounded-md transition-all focus:ring-2 focus:ring-red-500"
+              />
+              <p className="text-xs text-gray-500 mt-1">Default password: 123456</p>
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full bg-black hover:bg-gray-800 text-white py-3 button-hover"
+              disabled={isLoading}
+            >
+              {isLoading ? "Signing In..." : "Sign In"}
+            </Button>
+          </form>
+
+          <div className="text-center mt-6 space-y-2">
+            <p className="text-sm text-gray-600">
+              Need help?{" "}
+              <Link href="/#contact" className="text-red-600 hover:text-red-800 font-medium transition-colors">
+                Contact Us
+              </Link>
+            </p>
+          </div>
+        </motion.div>
       </div>
     </div>
   )

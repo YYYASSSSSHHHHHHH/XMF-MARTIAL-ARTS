@@ -136,7 +136,7 @@ export function Navbar() {
             {user ? (
               <Link href="/dashboard">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button variant="outline" className="flex items-center gap-2 button-hover">
+                  <Button variant="outline" className="flex items-center gap-2 button-hover bg-transparent">
                     <User className="h-4 w-4" />
                     Dashboard
                   </Button>
@@ -144,9 +144,9 @@ export function Navbar() {
               </Link>
             ) : (
               <>
-                <Link href="/signin">
+                <Link href="/student-login">
                   <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Button variant="outline" className="button-hover">
+                    <Button variant="outline" className="button-hover bg-transparent">
                       Login
                     </Button>
                   </motion.div>
@@ -213,9 +213,9 @@ export function Navbar() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.7 }}
                     >
-                      <Link href="/signin" onClick={() => setIsMenuOpen(false)}>
-                        <Button variant="outline" className="w-full button-hover">
-                          Sign In
+                      <Link href="/student-login" onClick={() => setIsMenuOpen(false)}>
+                        <Button variant="outline" className="w-full button-hover bg-transparent">
+                          Login
                         </Button>
                       </Link>
                     </motion.div>

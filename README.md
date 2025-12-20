@@ -65,7 +65,7 @@ XMF-EXTREME is a modern martial arts academy website featuring student authentic
 
 ## Project Structure
 
-```
+\`\`\`
 xmf-website/
 ├── app/
 │   ├── (auth)/
@@ -114,7 +114,7 @@ xmf-website/
 │   └── ...
 └── styles/
     └── transitions.css
-```
+\`\`\`
 
 ## Getting Started
 
@@ -128,21 +128,21 @@ xmf-website/
 ### Installation
 
 1. **Clone the repository**
-```bash
+\`\`\`bash
 git clone <repository-url>
 cd xmf-website
-```
+\`\`\`
 
 2. **Install dependencies**
-```bash
+\`\`\`bash
 npm install
-```
+\`\`\`
 
 3. **Set up environment variables**
 
 Create a `.env.local` file in the root directory:
 
-```env
+\`\`\`env
 # Supabase
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
@@ -159,28 +159,28 @@ RESEND_API_KEY=your_resend_api_key
 
 # Vercel (optional for local development)
 VERCEL_PROTECTION_BYPASS=your_bypass_key
-```
+\`\`\`
 
 4. **Set up Supabase database**
 
 Go to your Supabase SQL Editor and run the scripts in order:
 
-```bash
+\`\`\`bash
 # First, create the students table
 scripts/003_create_students_table.sql
 
 # Then, seed the student data
 scripts/004_seed_student_data.sql
-```
+\`\`\`
 
 5. **Create student auth accounts**
 
 Navigate to `/admin/create-students` and click "Create All Student Accounts" to bulk-create authentication accounts for all students.
 
 6. **Run the development server**
-```bash
+\`\`\`bash
 npm run dev
-```
+\`\`\`
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
@@ -188,7 +188,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Students Table
 
-```sql
+\`\`\`sql
 CREATE TABLE students (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES auth.users(id),
@@ -209,11 +209,11 @@ CREATE TABLE students (
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
-```
+\`\`\`
 
 ### Profiles Table (from auth)
 
-```sql
+\`\`\`sql
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id),
   email TEXT,
@@ -221,18 +221,18 @@ CREATE TABLE profiles (
   role TEXT DEFAULT 'user',
   created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
-```
+\`\`\`
 
 ## Deployment
 
 ### Deploy to Vercel
 
 1. **Push code to GitHub**
-```bash
+\`\`\`bash
 git add .
 git commit -m "Initial commit"
 git push origin main
-```
+\`\`\`
 
 2. **Import to Vercel**
 - Go to [vercel.com](https://vercel.com)
@@ -254,12 +254,12 @@ git push origin main
 
 ## Available Scripts
 
-```bash
+\`\`\`bash
 npm run dev          # Start development server
 npm run build        # Build for production
 npm run start        # Start production server
 npm run lint         # Run ESLint
-```
+\`\`\`
 
 ## Key Routes
 
